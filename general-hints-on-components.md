@@ -15,16 +15,20 @@ The platform controller offers the creation of containers. Using this API, a com
 ### Creating a container
 
 For the communication with the platform controller, the [command queue](Command Queue) is used. Requesting the creation of a container is done by sending the `Commands.DOCKER_CONTAINER_START` id (=`0x0C`) on the command queue, followed by a `UTF-8` encoded String containing the following JSON data:
-````json
+```json
 {
   "image": "image-to-run",
   "type": "system|benchmark",
-  "parent":"parent-container-name"
+  "parent":"parent-container-name",
+  "environmentVariables": [
+    "key1=value1",
+    "key2=value2"
+  ]
 }
 ```
-Where `image-to-run` is the complete name of the image that should be run (including the repository URL), `type` contains the information whether it belongs to the benchmark or the benchmarked system and `parent-container-name` is the name of the container that sends the request (i.e., the value of the `HOBBIT_CONTAINER_NAME` environment variable).
+Where `image-to-run` is the complete name of the image that should be run (including the repository URL), `type` contains the information whether it belongs to the benchmark or the benchmarked system and `parent-container-name` is the name of the container that sends the request (i.e., the value of the `HOBBIT_CONTAINER_NAME` environment variable). With the `environmentVariables` array, the creating container can submit additional information, e.g., parameters, to the newly created container.
 
-The Hobbit platform organizes the containers as a tree. The container that requests the creation of another container serves as parent of this newly created container. Note that a parent container should always make sure that its chield containers terminate before the parent terminates. If a parent terminates and its children are still running, the platform will force them to stop. 
+The Hobbit platform organizes the containers as a tree. The container that requests the creation of another container serves as parent of this newly created container. Note that a parent container should always make sure that its chield containers terminate before the parent terminates. If a parent terminates and its children are still running, the platform will force them to stop.
 
 All created components are part of the same network. In this network, the container name serves as the host name of the container.
 
