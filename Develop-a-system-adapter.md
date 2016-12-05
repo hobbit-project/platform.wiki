@@ -26,3 +26,5 @@ The typical messages of the different queues are described in the following.
 ### The task queue
 
 ### The result queue
+
+## System meta data file
