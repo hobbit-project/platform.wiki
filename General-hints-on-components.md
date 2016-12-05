@@ -28,6 +28,8 @@ For the communication with the platform controller, the [command queue](Command 
 ```
 Where `image-to-run` is the complete name of the image that should be run (including the repository URL), `type` contains the information whether it belongs to the benchmark or the benchmarked system and `parent-container-name` is the name of the container that sends the request (i.e., the value of the `HOBBIT_CONTAINER_NAME` environment variable). With the `environmentVariables` array, the creating container can submit additional information, e.g., parameters, to the newly created container.
 
+TODO Response is missing!
+
 The Hobbit platform organizes the containers as a tree. The container that requests the creation of another container serves as parent of this newly created container. Note that a parent container should always make sure that its chield containers terminate before the parent terminates. If a parent terminates and its children are still running, the platform will force them to stop.
 
 All created components are part of the same network. In this network, the container name serves as the host name of the container.
