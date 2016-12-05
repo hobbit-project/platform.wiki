@@ -2,7 +2,7 @@ In this wiki, we offer some tutorials to add a benchmark or a new system to the 
 
 ## Articles
 
-* A brief overview over the platform
+* [A brief overview over the platform](Overview)
 * Developing code to run in the HOBBIT platform
-  * develope a benchmark
-  * develope a system adapter
+  * develop a benchmark
+  * [develop a system adapter](Develop a system adapter)
