@@ -4,12 +4,12 @@ The command queue is used as a central message bus to orchestrate the single com
 
 The structure of the message is described in the following table.
 
-| bytes | meaning |
-|---|---|
-| 0 -- 3 | session id length as 32 bit integer (s) |
-| 4 -- (s + 3) | session id |
-| s + 4 | Command id as byte |
-| > s + 4 | data (optional) |
+| start byte | length | meaning |
+|---|---|---|
+| 0 | 4 | session id length as 32 bit integer (s) |
+| 4 | s | session id |
+| s + 4 | 1 | Command id as byte |
+| s + 5 |  | data (optional) |
 
 It can be seen that the first part of a message contains the session id of the benchmark to which the message belongs to (preceded by the session id length). After that, the id of the "command" follows as single byte. Some messages might have additional data that is simply added at the end of the message behind the command id.
 
