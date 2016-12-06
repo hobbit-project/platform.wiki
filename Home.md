@@ -4,7 +4,7 @@ In this wiki, we offer some tutorials to add a benchmark or a new system to the 
 
 * [A brief overview over the platform](Overview)
 * How to create a benchmark
-* How to benchmark a system
+* How to upload a system for benchmarking
   * [Develop a system adapter](Develop a system adapter)
   * [Push the Docker image](System docker image)
   * [Upload the system meta data file](System meta data file)
