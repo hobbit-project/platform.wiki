@@ -4,6 +4,6 @@ The first step before uploading something is to develop an adapter for the syste
 
 The second step is the creation of a project in the [gitlab instance](http://git.project-hobbit.eu) of the platform. For that you can use the same account as for the platform itself.
 
-The final step is to push the Docker image to the git project as [described here](System docker image).
+After creating a git project, you need to push the Docker image to the git project as [described here](System docker image).
 
-After creating a git project, you need to put the meta data describing your system into a file called `systems.ttl` and push it to the git project. The format of the file is [described here](System meta data file).
+The final step is to put the meta data describing your system into a file called `systems.ttl` and push it to the git project. The format of the file is [described here](System meta data file).
