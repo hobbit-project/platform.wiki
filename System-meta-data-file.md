@@ -23,4 +23,8 @@ Our example file has the following content
 
 ## Using parameters for a system
 
-TODO
+TODO explain the difference between a system and a system instance
+
+TODO motivate that be using parameters/feature parameters, i.e., different configurations with which a single Docker image of a system can be started with different parameter values
+
+TODO give an example
