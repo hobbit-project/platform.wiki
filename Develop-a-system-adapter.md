@@ -23,12 +23,30 @@ The typical messages of the different queues are described in the following.
 
 ### The data queue
 
-TODO
+The structure of messages in the data queue is solely defined by the benchmark.
 
 ### The task queue
 
-TODO
+Every task has a unique id that is used to map the task to the response that the system created. That means that a message in the task queue always should contain an id that has to be sent to the result queue together with the result.
+
+| start byte | length | meaning |
+|---|---|---|
+| 0 | 4 | task id length as 32 bit integer (t) |
+| 4 | s | task id |
+| s + 4 | 4 | data length as 32 bit integer (d) |
+| s + 8 | d | data |
+
+The task id is a `UTF-8` encoded String. However, it does not have to be encoded and can be user as byte array for the message that has to be sent to the result queue. The data is a byte array and its content/meaning is solely defined by the benchmark.
 
 ### The result queue
 
-TODO
+The result of a task has to be sent to the result queue together with its task id.
+
+| start byte | length | meaning |
+|---|---|---|
+| 0 | 4 | task id length as 32 bit integer (t) |
+| 4 | s | task id |
+| s + 4 | 4 | data length as 32 bit integer (d) |
+| s + 8 | d | data |
+
+The data is a byte array containing the result as it is defined by the benchmark.
