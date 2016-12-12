@@ -23,6 +23,12 @@ The typical messages of the different queues are described in the following.
 
 ### The data queue
 
+TODO
+
 ### The task queue
 
+TODO
+
 ### The result queue
+
+TODO
