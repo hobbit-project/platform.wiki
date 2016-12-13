@@ -46,14 +46,19 @@ Added `"hobbit:System"` instance at the example
 ```
 
 
-TODO motivate that be using parameters/feature parameters, i.e., different configurations with which a single Docker image of a system can be started with different parameter values
-
 The definition of the `"hobbit:System"` can comprise the definition of the parameters of this configuration. 
 These parameter properties can be used to add the values of the parameters to the single 
 `"hobbit:SystemInstance"` entities. Thus, `"hobbit:SystemInstance"`  might have additional 
 information about their configuration using the `"hobbit:hasParameter"` property.
 
-TODO give an example
+A `"hobbit:hasParameter"` can be either a `"hobbit:ConfigurableParameter"` or a `hobbit:FeatureParameter"`.
+An instance of a `"hobbit:ConfigurableParameter"` can define a default value. 
+This can be helpful for inexperienced users to choose a good parameter value.
+In contrast, an `hobbit:FeatureParameter"` instance can be created at runtime. 
+This is helpful if a feature of a randomly generated dataset can not be determined before the experiment has been started.
+
+We encourage the users to create parameters (configurable/feature). A single Docker image of a system can be started with different parameter values
+due to different configurations provided from the `"hobbit:hasParameter"` property.
 
 Added `"hobbit:hasParameter"` instance at the example 
 
@@ -71,4 +76,9 @@ Added `"hobbit:hasParameter"` instance at the example
 	
 <http://www.example.org/exampleSystem/System> a hobbit:System ;
 	hobbit:hasParameter <http://www.example.org/exampleSystem/System#threshold> .
+	
+	<http://www.example.org/exampleSystem/System#threshold> a hobbit:FeatureParameter ;
+	rdfs:label	"Feature Parameter of System"@en ;
+	rdfs:comment	"Threshold parameter for System."@en ;
+    rdfs:range	xsd:float .
 ```
