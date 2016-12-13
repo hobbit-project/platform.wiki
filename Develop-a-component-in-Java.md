@@ -2,7 +2,7 @@ This tutorial explains how a benchmark and a system adapter can be created using
 The tutorial is structured by the components that the [platform overview](Overview) defines.
 It is assumed that the benchmark is programmed in Java using Maven.
 
-The tutorial is mainly focussing on the creation of a benchmark and its components. A reader interested in writing a system adapter should focus on the sections "Project creation", "Benchmark components (in general)", "TODO" and "Execution".
+The tutorial is mainly focussing on the creation of a benchmark and its components. A reader interested in writing a system adapter should focus on the sections "[Project creation](https://github.com/hobbit-project/platform/wiki/Develop-a-component-in-Java#project-creation)", "[Components in general](https://github.com/hobbit-project/platform/wiki/Develop-a-component-in-Java#components-in-general)", "[System Adapter](https://github.com/hobbit-project/platform/wiki/Develop-a-component-in-Java#system-adapter)" and "[Execution](https://github.com/hobbit-project/platform/wiki/Develop-a-component-in-Java#execution)".
 
 ## Project creation
 At first, a Java Maven project has to be created. In the pom file of this project, the following lines should be added.
@@ -76,8 +76,11 @@ At first, a Java Maven project has to be created. In the pom file of this projec
 
 The lines add the AKSW repository containing the core library. Additionally, the shaded plugin is added which is used to create a jar file that contains the code of the project as well as all its dependencies.
 
-## Benchmark components (in general)
-A single benchmark comprises several components (as described in the [platform overview](platform-overview)). All these components should implement the `org.hobbit.core.components.Component` interface. It defines the following methods.
+## Components (in general)
+
+### The Component interface
+
+A single benchmark comprises several components (as described in the [platform overview](platform-overview)) and a system adapter can be seen as a single component as well. All these components should implement the `org.hobbit.core.components.Component` interface. It defines the following methods.
 ```java
 	public void init() throws Exception;
 	
@@ -160,6 +163,43 @@ public class ExampleComponent extends SomeAbstractExampleComponent {
     }
 }
 ```
+
+### Using the command queue
+
+The abstract classes offer an easy usage of the [command queue](Command-Queue). In most cases, a direct usage of the command queue shouldn't be necessary. However, the abstract classes offer the following methods to send a message to the command queue:
+
+```java
+protected void sendToCmdQueue(byte command) throws IOException;
+
+protected void sendToCmdQueue(byte command, byte data[]) throws IOException;
+
+protected void sendToCmdQueue(byte command, byte data[], BasicProperties props) throws IOException;
+```
+
+It can be seen that the methods take the byte of the command that should be send as well as the optional data that can be added to the message. The last method accepts a `BasicProperties` instance with which the communication can be configured in more detail. However, in nearly all cases these properties are not needed.
+
+Commands that are received by a component can be handled by overriding the `receiveCommand` method.
+```java
+@Override
+public void receiveCommand(byte command, byte[] data) {
+    // handle command
+
+    // call method of super class!
+    super.receiveCommand(command, data);
+}
+```
+It is highly recommended to call the super class at the end of the method to make sure that the abstract classes are working as expected.
+
+### Creating and stopping containers
+
+As described in the [general hints on components](https://github.com/hobbit-project/platform/wiki/General-hints-on-components#creating-containers) the platform offers the creation of additional Docker containers. This functionality is used by the benchmark controller to create the other benchmark components. In the same way, it can be used by the system adapter to create multiple instances of the system or by any other component to create containers if they are required. The abstract classes for the components ease this by offering the following methods.
+
+```java
+protected String createContainer(String imageName, String[] envVariables);
+
+protected void stopContainer(String containerName);
+```
+Note that the `createContainer` method returns the name of the created container that serves as the host name in the virtual network.
 
 ## Data Generator
 The data generator is the component that creates the dataset the benchmark is using. It is described [here](data-generator-component).
@@ -303,6 +343,9 @@ public class ExampleEvaluationModule extends AbstractEvaluationModule {
 
 ## Benchmark Controller
 The benchmark controller is used to create and orchestrate all other components needed to execute the benchmark. It is described [here](benchmark-component).
+
+Note that for the creation of benchmark components it is recommended to use the methods that are offered for the different types of components instead of using the more general `createContainer` method. This is caused by internal states of the `AbstractBenchmarkController` class that for example tracks the number of data generators that it has created.
+
 ```java
 public class ExampleBenchmarkController extends AbstractBenchmarkController {
 
