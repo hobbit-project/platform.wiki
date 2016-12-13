@@ -1,4 +1,4 @@
-This article is a tutorial to write a system adapter for an existing system that should be benchmarked inside the Hobbit platform. It is recommended to read the [overview](Overview) article before reading this tutorial. Additionally, the [general hints on components](general hints on components) should be read.
+This article is a tutorial to write a system adapter for an existing system that should be benchmarked inside the Hobbit platform. It is recommended to read the [overview](Overview) article before reading this tutorial. Additionally, the [general hints on components](general hints on components) should be read. If the system adapter will be developed in Java, there is a [more detailed tutorial](Develop a component in Java) how this development can be supported by using the core library.
 
 ## Benchmarked system API
 
