@@ -8,7 +8,7 @@ data file can be created for a system called `"MyOwnSystem"`.
 The simplest file defines only those information that are necessary to get the system running. First, we have to collect the necessary data:
 * The system needs a unique identifier, i.e., a URI. In our example, we choose `http://www.example.org/exampleSystem/MyOwnSystem`. 
 * The system needs a name (`"MyOwnSystem"`) and a short description (`"This is my own example system..."`).
-* The name of the uploaded docker image is needed (`"git.project-hobbit.eu/TODO"`).
+* The name of the uploaded docker image is needed (`"git.project-hobbit.eu:4567/maxpower/mysystem"`).
 * The URI of the benchmark API, the system implements (`http://benchmark.org/MyNewBenchmark/BenchmarkApi`, should be provided by the benchmark description page).
 
 Our example file has the following content
@@ -20,7 +20,7 @@ Our example file has the following content
 <http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
 	rdfs:label	"MyOwnSystem"@en;
 	rdfs:comment	"This is my own system defined in a simple way"@en;
-	hobbit:imageName "git.project-hobbit.eu/TODO";
+	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
 	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> .
 ```
 
