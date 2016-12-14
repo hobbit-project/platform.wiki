@@ -38,7 +38,7 @@ Added `"hobbit:System"` instance at the example
 <http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
 	rdfs:label	"MyOwnSystem"@en;
 	rdfs:comment	"This is my own system defined in a simple way"@en;
-	hobbit:imageName "git.project-hobbit.eu/TODO";
+	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
 	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
 	hobbit:instanceOf <http://www.example.org/exampleSystem/System> .
 	
@@ -69,7 +69,7 @@ Added `"hobbit:hasParameter"` instance at the example
 <http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
 	rdfs:label	"MyOwnSystem"@en;
 	rdfs:comment	"This is my own system defined in a simple way"@en;
-	hobbit:imageName "git.project-hobbit.eu/TODO";
+	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
 	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
 	hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
 	<http://www.example.org/exampleSystem/System#threshold> "0.7"^^xsd:float .
@@ -80,5 +80,5 @@ Added `"hobbit:hasParameter"` instance at the example
 <http://www.example.org/exampleSystem/System#threshold> a hobbit:FeatureParameter ;
 	rdfs:label	"Feature Parameter of System"@en ;
 	rdfs:comment	"Threshold parameter for System."@en ;
-    rdfs:range	xsd:float .
+	rdfs:range	xsd:float .
 ```
