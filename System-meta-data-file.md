@@ -77,7 +77,7 @@ Added `"hobbit:hasParameter"` instance at the example
 <http://www.example.org/exampleSystem/System> a hobbit:System ;
 	hobbit:hasParameter <http://www.example.org/exampleSystem/System#threshold> .
 	
-	<http://www.example.org/exampleSystem/System#threshold> a hobbit:FeatureParameter ;
+<http://www.example.org/exampleSystem/System#threshold> a hobbit:FeatureParameter ;
 	rdfs:label	"Feature Parameter of System"@en ;
 	rdfs:comment	"Threshold parameter for System."@en ;
     rdfs:range	xsd:float .
