@@ -3,6 +3,7 @@ In this wiki, we offer some tutorials to add a benchmark or a new system to the 
 ## Articles
 
 * [A brief overview over the platform](Overview)
+* [User registration]
 * How to create a benchmark
 * How to [upload a system for benchmarking](Upload a system)
   * [Develop a system adapter](Develop a system adapter)
