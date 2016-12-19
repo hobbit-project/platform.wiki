@@ -5,6 +5,9 @@ The core library offers a simple way to transfer data (as files) from one contai
 The sender requires the name of the queue which should be used to send the data and a `RabbitQueueFactory` instance. The `AbstractComponent` class and all its extensions already implement this interface.
 
 ```java
+    // define a queue name, e.g., read it from the environment
+    String queueName = System.getenv().get(Constants.DATA_QUEUE_NAME_KEY);
+
     // create the sender
     SimpleFileSender sender = SimpleFileSender.create(this, queueName);
 
