@@ -262,7 +262,7 @@ public class ExampleTaskGenrator extends AbstractTaskGenerator {
     }
 	
     @Override
-	protected abstract void generateTask(byte[] data) throws Exception {
+	protected void generateTask(byte[] data) throws Exception {
 		// Create tasks based on the incoming data inside this method.
 		// You might want to use the id of this task generator and the
 		// number of all task generators running in parallel.
