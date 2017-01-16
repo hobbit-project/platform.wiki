@@ -281,7 +281,7 @@ public class ExampleTaskGenrator extends AbstractTaskGenerator {
 		sendTaskToSystemAdapter(taskId, taskData);
 		
 		// Send the expected answer to the evaluation store
-		sendTaskToEvalStorage(taskId, timestamp, taskData);
+		sendTaskToEvalStorage(taskId, timestamp, expectedAnswerData);
 	}
 
     @Override
