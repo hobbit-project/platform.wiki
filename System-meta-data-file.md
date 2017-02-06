@@ -26,59 +26,47 @@ Our example file has the following content
 
 ## Using parameters for a system
 
-`"System"` is an instance of `"hobbit:System"` and is used to express the connection with the
-single system instance `"MyOwnSystem"` that represent specific configurations of the system. 
-
-Added `"hobbit:System"` instance at the example 
-
-```turtle
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix hobbit: <http://w3id.org/hobbit/vocab#> .
-
-<http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
-	rdfs:label	"MyOwnSystem"@en;
-	rdfs:comment	"This is my own system defined in a simple way"@en;
-	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
-	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
-	hobbit:instanceOf <http://www.example.org/exampleSystem/System> .
-	
-<http://www.example.org/exampleSystem/System> a hobbit:System .
-```
-
-
-The definition of the `"hobbit:System"` can comprise the definition of the parameters of this configuration. 
-These parameter properties can be used to add the values of the parameters to the single 
-`"hobbit:SystemInstance"` entities. Thus, `"hobbit:SystemInstance"`  might have additional 
-information about their configuration using the `"hobbit:hasParameter"` property.
-
-A `"hobbit:hasParameter"` can be either a `"hobbit:ConfigurableParameter"` or a `hobbit:FeatureParameter"`.
-An instance of a `"hobbit:ConfigurableParameter"` can define a default value. 
-This can be helpful for inexperienced users to choose a good parameter value.
-In contrast, an `hobbit:FeatureParameter"` instance can be created at runtime. 
-This is helpful if a feature of a randomly generated dataset can not be determined before the experiment has been started.
-
-We encourage the users to create parameters (configurable/feature). A single Docker image of a system can be started with different parameter values
-due to different configurations provided from the `"hobbit:hasParameter"` property.
-
-Added `"hobbit:hasParameter"` instance at the example 
+Some systems offer one or more parameters which can be used to adapt the system for certain scenarios.
+The HOBBIT platform can analyse the influence of a parameter on the systems performance using its analysis component.
+To enable this analysis, it is necessary to define the parameters as well as the single parameterizations of a system in the meta data file.
+To this end, a `hobbit:System` has to be defined that is connected to `hobbit:FeatureParameter` instances.
+The single parameterised versions of the system are defined as `hobbit:SystemInstance` objects with a single value for each parameter.
 
 ```turtle
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix hobbit: <http://w3id.org/hobbit/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
-	rdfs:label	"MyOwnSystem"@en;
-	rdfs:comment	"This is my own system defined in a simple way"@en;
-	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
-	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
-	hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
-	<http://www.example.org/exampleSystem/System#threshold> "0.7"^^xsd:float .
-	
 <http://www.example.org/exampleSystem/System> a hobbit:System ;
-	hobbit:hasParameter <http://www.example.org/exampleSystem/System#threshold> .
-	
+    rdfs:label "MySystem"@en;
+    rdfs:comment "This is my own system defined in a simple way"@en;
+    hobbit:hasParameter <http://www.example.org/exampleSystem/System#threshold> .
+
 <http://www.example.org/exampleSystem/System#threshold> a hobbit:FeatureParameter ;
-	rdfs:label	"Feature Parameter of System"@en ;
-	rdfs:comment	"Threshold parameter for System."@en ;
-	rdfs:range	xsd:float .
+    rdfs:label "Threshold"@en ;
+    rdfs:comment "A threshold parameter for our System."@en ;
+    rdfs:range  xsd:float .
+
+<http://www.example.org/exampleSystem/MyOwnSystem> a  hobbit:SystemInstance; 
+    rdfs:label  "MySystem (0.7)"@en;
+    rdfs:comment    "This is my own system with a threshould of 0.7"@en;
+    hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
+    hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
+    hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
+    <http://www.example.org/exampleSystem/System#threshold> "0.7"^^xsd:float .
+
+<http://www.example.org/exampleSystem/MyOwnSystem2> a  hobbit:SystemInstance; 
+    rdfs:label  "MySystem (0.6)"@en;
+    rdfs:comment    "This is my own system with a threshould of 0.6"@en;
+    hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
+    hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
+    hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
+    <http://www.example.org/exampleSystem/System#threshold> "0.6"^^xsd:float .
 ```
+
+In the example, `"MySystem"` is defined as a `hobbit:System` with a threshold parameter attached to it using the `hobbit:hasParameter` property.
+The threshould parameter is an instance of `hobbit:FeatureParameter`, has a label as well as a description and defines the range of its values as floating point number.
+The two instances `"MySystem (0.6)"` and `"MySystem (0.7)"` are connected to the system definition using the `hobbit:instanceOf` property and define a certain value for the threshold parameter.
+This example results in two system instances listed as systems for benchmarking in the platforms front end and the knowledge about the threshold as a feature that can be used in the analysis component.
+
+To ease the usage of parameters, the meta data of a system instance is given to its Docker container when it is started, i.e., the user does not have to define a single Docker image for every parameterization but can read the parameters from an environmental variable at runtime.
