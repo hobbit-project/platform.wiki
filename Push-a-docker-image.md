@@ -1,4 +1,4 @@
-The Docker container image for the system needs to be available to the Hobbit platform. Thus, it needs to be uploaded to a Docker repository which can be accessed by the Hobbit platform. If the image is not uploaded to an official repository, our gitlab can be used to upload the images.
+For uploading a system or a benchmark to the platform its Docker container image(s) need to be available to the platform. Thus, it needs to be uploaded to a Docker repository which can be accessed by the Hobbit platform. If the image is not uploaded to an official repository, our gitlab can be used to upload the image.
 
 ## Pushing a single image
 
@@ -14,5 +14,8 @@ docker login git.project-hobbit.eu:4567
 docker push git.project-hobbit.eu:4567/maxpower/mysystem
 ```
 
+**Note** that the even if a system image has been used for the example the uploading of benchmark images works in the same way.
+
 ## Pushing multiple images
-It is possible to upload multiple images. This is needed for uploading a benchmark or in cases in which the a benchmarked system comprises more than a single Docker container. Please note that Gitlab follows a "one image per project" philosophy. That means that for every Docker image, a new git project has to be created.
+
+It is possible to upload multiple images. This is needed for uploading a benchmark or in cases in which a benchmarked system comprises more than a single Docker container. Please note that Gitlab follows a "one image per project" philosophy. That means that for every Docker image, a new git project has to be created.
