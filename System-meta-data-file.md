@@ -1,6 +1,6 @@
 The system meta data file comprises meta data about the uploaded system that is needed by the Hobbit platform. 
 The file contains the meta data as [RDF triples](https://www.w3.org/2001/sw/wiki/RDF) in the 
-[Turtle format](https://www.w3.org/TR/turtle/). This article gives guidance how this meta 
+[Turtle format](https://www.w3.org/TR/turtle/) and needs to be uploaded to the git instance of the platform, e.g., into the root directory of the project which hosts the system Docker image. This article gives guidance how this meta 
 data file can be created for a system called `"MyOwnSystem"`.
 
 ## Simple file
