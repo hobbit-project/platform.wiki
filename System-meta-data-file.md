@@ -70,3 +70,5 @@ The two instances `"MySystem (0.6)"` and `"MySystem (0.7)"` are connected to the
 This example results in two system instances listed as systems for benchmarking in the platforms front end and the knowledge about the threshold as a feature that can be used in the analysis component.
 
 To ease the usage of parameters, the meta data of a system instance is given to its Docker container when it is started, i.e., the user does not have to define a single Docker image for every parameterization but can read the parameters from an environmental variable at runtime.
+
+**Note** that a single system.ttl file can contain multiple system and system instances.
