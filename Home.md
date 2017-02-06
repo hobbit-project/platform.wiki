@@ -12,8 +12,10 @@ People interested in participating into a challenge are referred to the ["Partic
 * How to [upload a system for benchmarking](Upload a system)
   * [Develop a system adapter](Develop a system adapter)
     * [A detailed tutorial for Java](Develop a component in Java)
-  * [Push the Docker image](System docker image)
+  * [Push the Docker image](Push a docker image)
   * Upload the [system meta data file](System meta data file)
 * Developing code to run in the HOBBIT platform
   * develop a benchmark
     * [A detailed tutorial for Java](Develop a component in Java)
+  * [Push the Docker image](Push a docker image)
+  * Upload the [benchmark meta data file](Benchmark meta data file)
