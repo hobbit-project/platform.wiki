@@ -71,4 +71,4 @@ This example results in two system instances listed as systems for benchmarking 
 
 To ease the usage of parameters, the meta data of a system instance is given to its Docker container when it is started, i.e., the user does not have to define a single Docker image for every parameterization but can read the parameters from an environmental variable at runtime.
 
-**Note** that a single system.ttl file can contain multiple system and system instances.
+**Note** that a single system.ttl file can contain multiple systems and system instances.
