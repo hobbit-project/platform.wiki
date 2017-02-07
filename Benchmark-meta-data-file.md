@@ -90,11 +90,11 @@ To use this feature, the parameter needs to have a class as `rdfs:range` and the
 	rdfs:label "Star graph pattern"@en;
 	rdfs:comment "The graph has a central node and all other nodes have only one connection to this central node"@en .
 
-<http://www.example.org/exampleBenchmark/Star> a <http://www.example.org/exampleBenchmark/GraphPattern>;
+<http://www.example.org/exampleBenchmark/Grid> a <http://www.example.org/exampleBenchmark/GraphPattern>;
 	rdfs:label "Grid graph pattern"@en;
 	rdfs:comment "A 2-dimensional grid of nodes"@en .
 
-<http://www.example.org/exampleBenchmark/Star> a <http://www.example.org/exampleBenchmark/GraphPattern>;
+<http://www.example.org/exampleBenchmark/Clique> a <http://www.example.org/exampleBenchmark/GraphPattern>;
 	rdfs:label "Clique graph pattern"@en;
 	rdfs:comment "A fully connected graph"@en .
 ```
