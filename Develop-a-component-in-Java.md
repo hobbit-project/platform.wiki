@@ -446,13 +446,15 @@ This docker file tells Docker
 The system adapter implements the API defined by the benchmark and enables the communication between the benchmark and the benchmarked system. The system adapter might be part of the same Docker container as the system or located in a different container. Since the system adapter can [create additional containers](https://github.com/hobbit-project/platform/wiki/General-hints-on-components#creating-containers) both variants are supported by the Hobbit platform.
 
 ```java
-public class ExampleBenchmarkController extends AbstractCommandReceivingComponent {
+public class ExampleSystemAdapter extends AbstractSystemAdapter {
 
     @Override
     public void init() throws Exception {
         super.init();
 
-		// Your initialization code comes here...
+        // Your initialization code comes here...
+
+        // You can access the RDF model this.systemParamModel to retrieve meta data about this system adapter
     }
 
     @Override
