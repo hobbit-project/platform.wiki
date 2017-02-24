@@ -1,0 +1,6 @@
+Every benchmark that should be run on the Hobbit platform needs to be uploaded to it. This uploading comprises several steps. Note that a [user profile](User-registration) is necessary to have the right to upload something to the platform.
+
+1. Before uploading, the benchmark has to be implemented in a way that it fits into the platform and is able to interact with the paltform controller. The general development of a benchmark is [described here](Develop a benchmark).
+2. The second step is the creation of at least one project in the [gitlab instance](http://git.project-hobbit.eu) of the platform. For that you can use the same account as for the platform itself. (The project should have the same name as the system. Please have a look at the [image upload](System docker image) and its hints regarding the project name.)
+3. After creating the git project(s), you need to push the Docker image(s) to the git project(s) as [described here](System docker image).
+4. The final step is to put the meta data describing the benchmark into a file called `benchmark.ttl` and push it to one of the git projects. The format of the file is [described here](Benchmark meta data file).
