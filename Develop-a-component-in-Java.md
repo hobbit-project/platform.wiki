@@ -25,7 +25,7 @@ At first, a Java Maven project has to be created. In the pom file of this projec
 		<dependency>
 			<groupId>org.hobbit</groupId>
 			<artifactId>core</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>1.0.0</version>
 		</dependency>
 		...
 	</dependencies>
