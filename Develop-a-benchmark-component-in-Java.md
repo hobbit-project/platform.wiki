@@ -1,4 +1,4 @@
-This article shows how to use the provided abstract classes to implement the different benchmark components. If you haven't took a look at the [general development of a component in java](Develop-a-component-in-Java) you should do this before reading this article.
+This article shows how to use the provided abstract classes to implement the different benchmark components using the interfaces and classes from the [core library](https://github.com/hobbit-project/core) of the HOBBIT platform. If you haven't took a look at the [general development of a component in java](Develop-a-component-in-Java) you should do this before reading this article.
 
 ## Data Generator
 The data generator is the component that creates the dataset the benchmark is using. It is described [here](data-generator-component).
