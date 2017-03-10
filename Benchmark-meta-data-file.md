@@ -26,7 +26,7 @@ Our example file has the following content
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/precision> ;
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/recall> ;
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/fmeasure> ;
-	hobbit:hasApi	<http://www.example.org/exampleBenchmark/API>;
+	hobbit:hasAPI	<http://www.example.org/exampleBenchmark/API>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/size>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/queryScenario>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/amountOfNullExamples> .
@@ -127,7 +127,7 @@ In the following, you can find the complete example described in the section abo
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/precision> ;
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/recall> ;
 	hobbit:measuresKPI <http://www.example.org/exampleBenchmark/fmeasure> ;
-	hobbit:hasApi	<http://www.example.org/exampleBenchmark/API>;
+	hobbit:hasAPI	<http://www.example.org/exampleBenchmark/API>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/size>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/queryScenario>;
 	hobbit:hasParameter <http://www.example.org/exampleBenchmark/amountOfNullExamples> .
