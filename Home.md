@@ -4,6 +4,10 @@ In this wiki, we offer some tutorials to add a benchmark or a new system to the 
 
 People interested in participating into a challenge are referred to the ["Participate in a challenge"](Participate in a challenge) article.
 
+## Benchmarking your system
+
+People interested in benchmarking their system in general  are referred to the ["Benchmark your system"](Benchmark your system) article.
+
 ## Articles
 
 * [A brief overview over the platform](Overview)
