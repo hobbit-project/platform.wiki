@@ -2,24 +2,24 @@ In this wiki, we offer some tutorials to add a benchmark or a new system to the 
 
 ## Challenge participants
 
-People interested in participating into a challenge are referred to the ["Participate in a challenge"](Participate in a challenge) article.
+People interested in participating into a challenge are referred to the "[Participate in a challenge](Participate-in-a-challenge)" article.
 
 ## Benchmarking your system
 
-People interested in benchmarking their system in general  are referred to the ["Benchmark your system"](Benchmark your system) article.
+People interested in benchmarking their system in general  are referred to the "[Benchmark your system](Benchmark-your-system)" article.
 
 ## Articles
 
 * [A brief overview over the platform](Overview)
-* [User registration](User registration)
+* [User registration](User-registration)
 * How to create a benchmark
-* How to [upload a system for benchmarking](Upload a system)
-  * [Develop a system adapter](Develop a system adapter)
-    * [A detailed tutorial for Java](Develop a component in Java)
-  * [Push the Docker image](Push a docker image)
-  * Upload the [system meta data file](System meta data file)
+* How to [upload a system for benchmarking](Upload-a-system)
+  * [Develop a system adapter](Develop-a-system-adapter)
+    * [A detailed tutorial for Java](Develop-a-system-adapter-in-Java)
+  * [Push the Docker image](Push-a-docker-image)
+  * Upload the [system meta data file](System-meta-data-file)
 * Developing code to run in the HOBBIT platform
   * develop a benchmark
-    * [A detailed tutorial for Java](Develop a component in Java)
-  * [Push the Docker image](Push a docker image)
-  * Upload the [benchmark meta data file](Benchmark meta data file)
+    * [A detailed tutorial for Java](Develop-a-benchmark-component-in-Java)
+  * [Push the Docker image](Push-a-docker-image)
+  * Upload the [benchmark meta data file](Benchmark-meta-data-file)
