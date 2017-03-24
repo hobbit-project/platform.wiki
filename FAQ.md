@@ -1,7 +1,7 @@
-* (General questions)[FAQ#general-questions]
-* (Implementation questions)[FAQ#implementation-questions]
-    * (Communication)[FAQ#communication]
-    * (Creation of Docker containers)[FAQ#creation-of-Docker-containers]
+* (General questions](FAQ#general-questions)
+* (Implementation questions](FAQ#implementation-questions)
+    * (Communication](FAQ#communication)
+    * (Creation of Docker containers](FAQ#creation-of-docker-containers)
 
 # General questions
 
