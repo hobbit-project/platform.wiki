@@ -1,0 +1,16 @@
+# General questions
+
+# Implementation questions
+
+## Communication
+
+#### Do I need to use RabbitMQ for my benchmark?
+You need to use RabbitMQ to communicate with the platform. However, the communication between the components of your benchmark or the benchmark and your system can be based on other technologies as well.
+
+## Creation of Docker containers
+
+#### How can I manage my containers to share volumes?
+Mounting and sharing volumes is not supported at the moment. Shared data has to be sent via network (e.g., as described in https://github.com/hobbit-project/platform/wiki/Transferring-mimicked-data)
+
+#### How can I configure the ports that are forwarded?
+Port forwarding is neither necessary nor helpful inside the platform. All created containers will be located in the same virtual network. They can see all ports of each other and can connect with using the container name as host name.
