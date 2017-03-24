@@ -26,6 +26,7 @@ At first, a Java Maven project has to be created. In the pom file of this projec
 			<artifactId>core</artifactId>
 			<version>1.0.0</version>
 		</dependency>
+		<!-- Add a slf4j log binding here -->
 		...
 	</dependencies>
 
@@ -217,43 +218,40 @@ This docker file tells Docker
 * that this directory is our working directory and
 * that it should execute the `ComponentStarter` that will load our component (in this example it is the `ExampleDataGenerator`)
 
-## System Adapter
-The system adapter implements the API defined by the benchmark and enables the communication between the benchmark and the benchmarked system. The system adapter might be part of the same Docker container as the system or located in a different container. Since the system adapter can [create additional containers](https://github.com/hobbit-project/platform/wiki/General-hints-on-components#creating-containers) both variants are supported by the Hobbit platform.
+## Logging
+The offered abstract classes use the [slf4j](https://www.slf4j.org/) logging library with a [binding to log4j](https://www.slf4j.org/manual.html#swapping). However, using the abstract classes without additional configuration of the logging will lead to the following Warnings instead of log messages:
+```
+log4j:WARN No appenders could be found for logger (org.hobbit.benchmark.platform.Temp).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+```
 
-```java
-public class ExampleSystemAdapter extends AbstractSystemAdapter {
+An easy way to configure a log4j appender is to add a `log4j.properties` file to the project (e.g., to `src/main/resources` in a maven project) that could have the following content:
+```
+# Direct log messages to stdout
+log4j.rootLogger=INFO,stdout
 
-    @Override
-    public void init() throws Exception {
-        super.init();
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d %p [%c] - <%m>%n
+```
+This file defines a simple log appender that writes all log messages which have at least the log level `INFO` to the console. For more information on configuring log4j, please have a look at its documentation at http://logging.apache.org/log4j/1.2/index.html
 
-        // Your initialization code comes here...
-
-        // You can access the RDF model this.systemParamModel to retrieve meta data about this system adapter
-    }
-
-    @Override
-    public void receiveGeneratedData(byte[] data) {
-        // handle the incoming data as described in the benchmark description
-	}
-
-    @Override
-    public void receiveGeneratedTask(String taskId, byte[] data) {
-        // handle the incoming task and create a result
-        byte[] result = ...;
-
-		// Send the result to the evaluation storage
-		sendResultToEvalStorage(taskId, result);
-	}
-
-    @Override
-	public void close() throws IOException {
-        // Free the resources you requested here
+If a different logging should be used and a bridge from slf4j to this logging is available, the log4j binding has to be excluded in your projects pom file using.
+```
+	<dependencies>
+		<!-- Hobbit core -->
+		<dependency>
+			<groupId>org.hobbit</groupId>
+			<artifactId>core</artifactId>
+			<version>1.0.0</version>
+			<exclusions>
+				<exclusion>
+					<artifactId>slf4j-log4j12</artifactId>
+					<groupId>org.slf4j</groupId>
+				</exclusion>
+			</exclusions>
+		</dependency>
 		...
-		
-        // Always close the super class after yours!
-        super.close();
-    }
-
-}
+	</dependencies>
 ```
