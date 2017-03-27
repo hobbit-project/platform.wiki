@@ -1,7 +1,8 @@
 The HOBBIT platform offers challenges. To participate in a challenge you need to
-* [register yourself](User-registration),
-* [write an adapter for your system](Develop-a-system-adapter) and
-* [upload your system](Upload-a-system)
+* [Register yourself](User-registration),
+* [Write an adapter for your system](Develop-a-system-adapter) and
+* [Upload your system](Upload-a-system)
+* (optional) [Benchmark your system](Experiments) to make sure that your adapter is working as expected
 
 Having performed these preceding steps, uploaded systems can be registered for challenge tasks of a challenge. The registration of a system for a challenge task is done via the Challenges menu item in the top of the HOBBIT platform web page. The challenge page displays the challenges accessible by the user.
 
