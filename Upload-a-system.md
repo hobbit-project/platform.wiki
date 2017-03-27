@@ -4,3 +4,5 @@ Every system that should be benchmarked on the Hobbit platform needs to be uploa
 2. The second step is the creation of a project in the [gitlab instance](http://git.project-hobbit.eu) of the platform. For that you can use the same account as for the platform itself. (The project should have the same name as the system. Please have a look at the [image upload](Push-a-docker-image) and its hints regarding the project name.)
 3. After creating a git project, you need to push the Docker image to the git project as [described here](System-docker-image).
 4. The final step is to put the meta data describing your system into a file called `system.ttl` and push it to the git project. The format of the file is [described here](System-meta-data-file).
+
+After uploading a system, [starting an experiment](Experiments) including the uploaded system and the benchmark for which the adapter has been implemented is recommended to make sure that the adapter is working as expected.
