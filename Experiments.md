@@ -24,16 +24,16 @@ Any user can explore published results of experiments. Additionally, registered 
 
 In order to see the results the user selects the `Experiment Results` page of the `Experiments` menu item
 
-![](http://139.18.2.164/mroeder/hobbit/30_Benchmark.png)
+![](http://139.18.2.164/mroeder/hobbit/30_Experiments.png)
 
 The results page displays the details of finished experiments the user is allowed to explore.
 
-![](http://139.18.2.164/mroeder/hobbit/31_Benchmark.png)
+![](http://139.18.2.164/mroeder/hobbit/31_Experiments.png)
 
 One can select various experiments in order to compare the results of these experiments or only select one experiment to explore its result. The results are displayed after pressing the `Show Details` button. One additional option is to see all results of a specific challenge task. This is done via the selection of the challenges task name at the bottom of the challenge page.
 
-![](http://139.18.2.164/mroeder/hobbit/32_Benchmark.png)
+![](http://139.18.2.164/mroeder/hobbit/32_Experiments.png)
 
 The results are displayed next to each other for easy comparison with the parameter- (KPI-) names displayed on the left side of the table. If the experiment caused and logged an error, it is displayed as well. The error will be highlighted.
 
-![](http://139.18.2.164/mroeder/hobbit/33_Benchmark.png)
+![](http://139.18.2.164/mroeder/hobbit/33_Experiments.png)
