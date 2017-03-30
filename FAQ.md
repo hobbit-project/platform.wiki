@@ -5,6 +5,12 @@
 
 # General questions
 
+## Registration and Login
+
+#### I always get "Retry later" when accessing git.project-hobbit.eu
+
+You might be logged in as guest. Please go to https://master.project-hobbit.eu/, logout, go back to https://git.project-hobbit.eu/ and login again.
+
 # Implementation questions
 
 ## Communication
