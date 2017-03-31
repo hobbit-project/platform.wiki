@@ -24,7 +24,7 @@ The sender requires the name of the queue which should be used to send the data 
     }
 
     // close the sender
-    IOUtils.closeQuietly(is);
+    IOUtils.closeQuietly(sender);
 ```
 
 It can be seen that the sender has to give a name to all given `InputStream` objects. This name will be used by the receiver as file name to store the data.
