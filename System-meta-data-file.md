@@ -21,7 +21,7 @@ Our example file has the following content
 	rdfs:label	"MyOwnSystem"@en;
 	rdfs:comment	"This is my own system defined in a simple way"@en;
 	hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
-	hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> .
+	hobbit:implementsAPI <http://benchmark.org/MyNewBenchmark/BenchmarkApi> .
 ```
 
 ## Using parameters for a system
@@ -51,7 +51,7 @@ The single parameterised versions of the system are defined as `hobbit:SystemIns
     rdfs:label  "MySystem (0.7)"@en;
     rdfs:comment    "This is my own system with a threshould of 0.7"@en;
     hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
-    hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
+    hobbit:implementsAPI <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
     hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
     <http://www.example.org/exampleSystem/System#threshold> "0.7"^^xsd:float .
 
@@ -59,7 +59,7 @@ The single parameterised versions of the system are defined as `hobbit:SystemIns
     rdfs:label  "MySystem (0.6)"@en;
     rdfs:comment    "This is my own system with a threshould of 0.6"@en;
     hobbit:imageName "git.project-hobbit.eu:4567/maxpower/mysystem";
-    hobbit:implementsApi <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
+    hobbit:implementsAPI <http://benchmark.org/MyNewBenchmark/BenchmarkApi> ;
     hobbit:instanceOf <http://www.example.org/exampleSystem/System> ;
     <http://www.example.org/exampleSystem/System#threshold> "0.6"^^xsd:float .
 ```
