@@ -1,5 +1,12 @@
 This article shows how to use the provided abstract classes to implement the different benchmark components using the interfaces and classes from the [core library](https://github.com/hobbit-project/core) of the HOBBIT platform. If you haven't took a look at the [general development of a component in java](Develop-a-component-in-Java) you should do this before reading this article.
 
+* [Data Generator](Develop-a-benchmark-component-in-Java#data-generator)
+* [Task Generator](Develop-a-benchmark-component-in-Java#task-generator)
+* [Evaluation Module](Develop-a-benchmark-component-in-Java#evaluation-module)
+* [Benchmark Controller](Develop-a-benchmark-component-in-Java#benchmark-controller)
+* [Adaptations](Develop-a-benchmark-component-in-Java#adaptations)
+    * [Sequential tasks](Develop-a-benchmark-component-in-Java#sequential-tasks)
+
 ## Data Generator
 The data generator is the component that creates the dataset the benchmark is using. It is described [here](data-generator-component).
 
@@ -223,3 +230,11 @@ public class ExampleBenchmarkController extends AbstractBenchmarkController {
 
 }
 ```
+
+## Adaptations
+The workflow described above can be further adapted to different scenarios.
+
+### Sequential tasks
+For some use cases it is important that the task generator sends the tasks sequentially, waiting for the current task to be finished before the next task can be started. To achieve such a behaviour the task generator and the evaluation storage have to be synchronized. This can be done by 
+1. extending the `AbstractSequencingTaskGenerator` for implementing the task generator and
+2. starting the evaluation storage with the environmental variable `"ACKNOWLEDGEMENT_FLAG=true"`
