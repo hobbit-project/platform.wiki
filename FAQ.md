@@ -11,6 +11,16 @@
 
 You might be logged in as guest. Please go to https://master.project-hobbit.eu/, logout, go back to https://git.project-hobbit.eu/ and login again.
 
+# Platform Setup questions
+
+#### A component with a mounted volume does not work correctly
+
+Depending on the file system on which the platform is being deployed has Docker might need additional privileges to mount directories correctly. This is described in #25 and might not only affect the Virtuoso container.
+
+#### Keycloak JDBC error
+
+Keycloak prints a JDBC error because it can not connect to its database. Please have a look at #26.
+
 # Implementation questions
 
 ## Communication
