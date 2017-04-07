@@ -1,4 +1,6 @@
 * [General questions](FAQ#general-questions)
+    * [Registration and Login](FAQ#rRegistration-and-login)
+* [Platform Setup questions](FAQ#platform-setup-questions)
 * [Implementation questions](FAQ#implementation-questions)
     * [Communication](FAQ#communication)
     * [Creation of Docker containers](FAQ#creation-of-docker-containers)
