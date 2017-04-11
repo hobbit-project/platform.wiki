@@ -23,6 +23,14 @@ Depending on the file system on which the platform is being deployed has Docker 
 
 Keycloak prints a JDBC error because it can not connect to its database. Please have a look at #26.
 
+#### Connection to RabbitMQ failing
+
+After starting the platform, messages similar to the following are printed:
+```
+platform-controller_1  | 2017-04-11 16:19:26,146 WARN [org.hobbit.core.components.AbstractComponent] - <Couldn't connect to RabbitMQ with try #0. Next try in 5000ms.>
+```
+This is no problem. As the content of the message states, the component tried to connect to RabbitMQ. However, in most cases the RabbitMQ broker won't have finished its startup procedure and the the component will retry to connect to it. This becomes a problem if `try #5` fails which means that RabbitMQ has needed more than 1 minute to start (and it most probably crashed).
+
 # Implementation questions
 
 ## Communication
