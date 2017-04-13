@@ -17,35 +17,35 @@ public class ExampleDataGenrator extends AbstractDataGenerator {
     public void init() throws Exception {
         // Always init the super class first!
         super.init();
-		
-		// Your initialization code comes here...
+        
+        // Your initialization code comes here...
     }
-	
+    
     @Override
-	protected void generateData() throws Exception {
-		// Create your data inside this method. You might want to use the
-		// id of this data generator and the number of all data generators
-		// running in parallel.
-		int dataGeneratorId = getGeneratorId();
-		int numberOfGenerators = getNumberOfGenerators();
-	
-		byte[] data;
-		while(notEnoughDataGenerated) {
-			// Create your data here
-			data = ...
-			
-			// the data can be sent to the task generator(s) ...
-			sendDataToTaskGenerator(data);
-			// ... and/or to the system
-			sendDataToSystemAdapter(data);
-		}
-	}
+    protected void generateData() throws Exception {
+        // Create your data inside this method. You might want to use the
+        // id of this data generator and the number of all data generators
+        // running in parallel.
+        int dataGeneratorId = getGeneratorId();
+        int numberOfGenerators = getNumberOfGenerators();
+    
+        byte[] data;
+        while(notEnoughDataGenerated) {
+            // Create your data here
+            data = ...
+            
+            // the data can be sent to the task generator(s) ...
+            sendDataToTaskGenerator(data);
+            // ... and/or to the system
+            sendDataToSystemAdapter(data);
+        }
+    }
 
     @Override
-	public void close() throws IOException {
-		// Free the resources you requested here
-		...
-		
+    public void close() throws IOException {
+        // Free the resources you requested here
+        ...
+        
         // Always close the super class after yours!
         super.close();
     }
@@ -63,38 +63,38 @@ public class ExampleTaskGenrator extends AbstractTaskGenerator {
     public void init() throws Exception {
         // Always init the super class first!
         super.init();
-		
-		// Your initialization code comes here...
+        
+        // Your initialization code comes here...
     }
-	
+    
     @Override
-	protected void generateTask(byte[] data) throws Exception {
-		// Create tasks based on the incoming data inside this method.
-		// You might want to use the id of this task generator and the
-		// number of all task generators running in parallel.
-		int dataGeneratorId = getGeneratorId();
-		int numberOfGenerators = getNumberOfGenerators();
-		
-		// Create an ID for the task
-		String taskId = getNextTaskId();
-		
-		// Create the task and the expected answer
-		byte[] taskData = ...;
-		byte[] expectedAnswerData = ...;
-	
-		// Send the task to the system (and store the timestamp)
-		long timestamp = System.currentTimeMillis();
-		sendTaskToSystemAdapter(taskId, taskData);
-		
-		// Send the expected answer to the evaluation store
-		sendTaskToEvalStorage(taskId, timestamp, expectedAnswerData);
-	}
+    protected void generateTask(byte[] data) throws Exception {
+        // Create tasks based on the incoming data inside this method.
+        // You might want to use the id of this task generator and the
+        // number of all task generators running in parallel.
+        int dataGeneratorId = getGeneratorId();
+        int numberOfGenerators = getNumberOfGenerators();
+        
+        // Create an ID for the task
+        String taskId = getNextTaskId();
+        
+        // Create the task and the expected answer
+        byte[] taskData = ...;
+        byte[] expectedAnswerData = ...;
+    
+        // Send the task to the system (and store the timestamp)
+        long timestamp = System.currentTimeMillis();
+        sendTaskToSystemAdapter(taskId, taskData);
+        
+        // Send the expected answer to the evaluation store
+        sendTaskToEvalStorage(taskId, timestamp, expectedAnswerData);
+    }
 
     @Override
-	public void close() throws IOException {
-		// Free the resources you requested here
-		...
-		
+    public void close() throws IOException {
+        // Free the resources you requested here
+        ...
+        
         // Always close the super class after yours!
         super.close();
     }
@@ -114,32 +114,32 @@ public class ExampleEvaluationModule extends AbstractEvaluationModule {
     public void init() throws Exception {
         // Always init the super class first!
         super.init();
-		
-		// Your initialization code comes here...
+        
+        // Your initialization code comes here...
     }
-	
+    
     @Override
-	protected void evaluateResponse(byte[] expectedData, byte[] receivedData, long taskSentTimestamp, long responseReceivedTimestamp) throws Exception {
-		// evaluate the given response and store the result, e.g., increment internal counters
-		...
-	}
-	
+    protected void evaluateResponse(byte[] expectedData, byte[] receivedData, long taskSentTimestamp, long responseReceivedTimestamp) throws Exception {
+        // evaluate the given response and store the result, e.g., increment internal counters
+        ...
+    }
+    
     @Override
-	protected Model summarizeEvaluation() throws Exception {
-		// All tasks/responsens have been evaluated. Summarize the results,
-		// write them into a Jena model and send it to the benchmark controller.
-		Model model = createDefaultModel();
-		Resource experimentResource = mode.getResource(experimentUri);
-		model.add(experimentResource , RDF.type, HOBBIT.Experiment);
-		...
-		return model;
-	}
+    protected Model summarizeEvaluation() throws Exception {
+        // All tasks/responsens have been evaluated. Summarize the results,
+        // write them into a Jena model and send it to the benchmark controller.
+        Model model = createDefaultModel();
+        Resource experimentResource = mode.getResource(experimentUri);
+        model.add(experimentResource , RDF.type, HOBBIT.Experiment);
+        ...
+        return model;
+    }
 
     @Override
-	public void close() throws IOException {
-		// Free the resources you requested here
-		...
-		
+    public void close() throws IOException {
+        // Free the resources you requested here
+        ...
+        
         // Always close the super class after yours!
         super.close();
     }
@@ -160,31 +160,31 @@ public class ExampleBenchmarkController extends AbstractBenchmarkController {
     public void init() throws Exception {
         super.init();
 
-		// Your initialization code comes here...
+        // Your initialization code comes here...
 
-		// You might want to load parameters from the benchmarks parameter model
-		NodeIterator iterator = benchmarkParamModel.listObjectsOfProperty(benchmarkParamModel
+        // You might want to load parameters from the benchmarks parameter model
+        NodeIterator iterator = benchmarkParamModel.listObjectsOfProperty(benchmarkParamModel
                     .getProperty("http://example.org/myParameter"));
-		
-		// Create the other components
+        
+        // Create the other components
 
-		// Create data generators
-		String dataGeneratorImageName = "example-data-generator";
-		int numberOfDataGenerators = ...;
-		String[] envVariables = new String[]{"key1=value1", ...};
-		createDataGenerators(dataGeneratorImageName, numberOfDataGenerators, envVariables);
-		
-		// Create task generators
-		String taskGeneratorImageName = "example-task-generator";
-		int numberOfTaskGenerators = ...;
-		envVariables = new String[]{"key1=value1", ...};
-		createTaskGenerators(taskGeneratorImageName, numberOfTaskGenerators, envVariables);
-		
-		// Create evaluation storage
+        // Create data generators
+        String dataGeneratorImageName = "example-data-generator";
+        int numberOfDataGenerators = ...;
+        String[] envVariables = new String[]{"key1=value1", ...};
+        createDataGenerators(dataGeneratorImageName, numberOfDataGenerators, envVariables);
+        
+        // Create task generators
+        String taskGeneratorImageName = "example-task-generator";
+        int numberOfTaskGenerators = ...;
+        envVariables = new String[]{"key1=value1", ...};
+        createTaskGenerators(taskGeneratorImageName, numberOfTaskGenerators, envVariables);
+        
+        // Create evaluation storage
         createEvaluationStorage();
-		
-		// Wait for all components to finish their initialization
-		waitForComponents();
+        
+        // Wait for all components to finish their initialization
+        waitForComponents();
     }
 
     @Override
@@ -199,13 +199,16 @@ public class ExampleBenchmarkController extends AbstractBenchmarkController {
         // wait for the task generators to finish their work
         waitForTaskGenToFinish();
 
-        // wait for the system to terminate
+        // wait for the system to terminate. Note that you can also use 
+        // the method waitForSystemToFinish(maxTime) where maxTime is
+        // a long value defining the maximum amount of time the benchmark 
+        // will wait for the system to terminate.
         waitForSystemToFinish();
 
-		// Create the evaluation module
-		String evalModuleImageName = "example-eval-module";
-		String[] envVariables = new String[]{"key1=value1", ...};
-		createEvaluationModule(evalModuleImageName, envVariables);
+        // Create the evaluation module
+        String evalModuleImageName = "example-eval-module";
+        String[] envVariables = new String[]{"key1=value1", ...};
+        createEvaluationModule(evalModuleImageName, envVariables);
 
         // wait for the evaluation to finish
         waitForEvalComponentsToFinish();
@@ -215,15 +218,15 @@ public class ExampleBenchmarkController extends AbstractBenchmarkController {
         // model.
         // this.resultModel.add(...);
 
-		// Send the resultModul to the platform controller and terminate
-		sendResultModel(resultModel);
-	}
+        // Send the resultModul to the platform controller and terminate
+        sendResultModel(resultModel);
+    }
 
     @Override
-	public void close() throws IOException {
-		// Free the resources you requested here
-		...
-		
+    public void close() throws IOException {
+        // Free the resources you requested here
+        ...
+        
         // Always close the super class after yours!
         super.close();
     }
