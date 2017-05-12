@@ -151,6 +151,7 @@ public class ExampleEvaluationModule extends AbstractEvaluationModule {
 
 The following information do not have to be added to the result RDF model since they will be added by the platform.
 * The platform version
+* The time at which the execution of the experiment started
 * The RDF model of the involved benchmark
 * The values of the configured benchmark parameters
 * The RDF model of the involved system instance and its system (if a meta system is defined)
