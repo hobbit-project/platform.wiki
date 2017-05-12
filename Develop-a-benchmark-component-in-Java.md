@@ -105,7 +105,9 @@ Note, that the `generateTask(byte[] data)` method is called with the data that h
 
 
 ## Evaluation Module
-The evaluation module is the component that evaluates the results that have been received from the benchmarked system. It is described [here](evaluation-module-component).
+The evaluation module is the component that evaluates the results that have been received from the benchmarked system. It operates in two phases. During the first phase, the module iterates over the single tasks and their expected answers (created by the task generator(s)) as well as the answers coming from the benchmarked system. For every pair, the method `evaluateResponse` is called.
+
+After all available pairs have been seen, the `summarizeEvaluation` method is called and should return an RDF model containing the values of the KPIs of the experiment.
 
 ```java
 public class ExampleEvaluationModule extends AbstractEvaluationModule {
@@ -146,6 +148,12 @@ public class ExampleEvaluationModule extends AbstractEvaluationModule {
 
 }
 ```
+
+The following information do not have to be added to the result RDF model since they will be added by the platform.
+* The platform version
+* The RDF model of the involved benchmark
+* The values of the configured benchmark parameters
+* The RDF model of the involved system instance and its system (if a meta system is defined)
 
 ## Benchmark Controller
 The benchmark controller is used to create and orchestrate all other components needed to execute the benchmark. It is described [here](benchmark-component).
