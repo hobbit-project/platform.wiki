@@ -2,14 +2,14 @@
 The core library offers a simple way to transfer data (as files) from one container to another using RabbitMQ. The two classes `SimpleFileSender` and `SimpleFileReceiver` can be used to send files which will be stored in a given output folder.
 
 ### Sending data
-The sender requires the name of the queue which should be used to send the data and a `RabbitQueueFactory` instance. The `AbstractComponent` class and all its extensions already implement this interface.
+The sender requires the name of the queue which should be used to send the data and a `RabbitQueueFactory` instance. The `AbstractComponent` class and all its extensions already offer two factories for incoming and outgoing connections (`this.incomingDataQueueFactory ` and `this.outgoingDataQueuefactory`).
 
 ```java
     // define a queue name, e.g., read it from the environment
     String queueName = System.getenv().get(Constants.DATA_QUEUE_NAME_KEY);
 
     // create the sender
-    SimpleFileSender sender = SimpleFileSender.create(this, queueName);
+    SimpleFileSender sender = SimpleFileSender.create(this.outgoingDataQueuefactory, queueName);
 
     InputStream is = null;
     try {
@@ -33,7 +33,7 @@ It can be seen that the sender has to give a name to all given `InputStream` obj
 The receiver requires the same data as the sender.
 
 ```java
-    SimpleFileReceiver receiver = SimpleFileReceiver.create(this, queueName);
+    SimpleFileReceiver receiver = SimpleFileReceiver.create(this.incomingDataQueueFactory, queueName);
     String[] receivedFiles = receiver.receiveData(outputDir);
 ```
 
