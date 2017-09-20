@@ -153,8 +153,8 @@ Should RabbitMQ be necessity, then a component can still declare a dependency on
 ## Bootstrapping components written in the new style in the platform environment
 
 * Let's assume the task is to wire up a `MyNewStyleBenchmarkController` class with the existing framework.
-* Essentially my approach is to create `delegating` subclasses of all Abstract*Component classe, e.g. DelegatingBenchmarkController.
+* Essentially my approach is to create "boostrapping" subclasses of all Abstract*Component classe, e.g. BootstrappingBenchmarkController.
 * This component is launched with the ComponentStarter as usual.
-* The init() method of the DelegatingBenchmarkController then sets up a dependency injection environment - i.e. creates beans that wrap the RabbitMQ channels
+* The init() method of the BootstrappingBenchmarkController then sets up a dependency injection environment - i.e. creates beans that wrap the RabbitMQ channels
 * Afterwards, the init() method reads out the class name of 'MyNewStyleBenchmarkController' from the system environment (maybe there is a better way)
 * Finally, the init() method instantiates the class and performs dependency injection (i.e. based on its environment)
