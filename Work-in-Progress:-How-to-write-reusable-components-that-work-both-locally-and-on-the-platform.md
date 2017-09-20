@@ -1,6 +1,6 @@
 **This page is work in progress. At present, this document should be viewed as ideas and no official code yet exists**
 
-## A brief introduction to why dependency injection is key!
+## A brief introduction to why dependency injection + abstraction is key!
 Consider having created a task generator, that during its task preparation phase requires a SPARQL endpoint.
 You may be tempted to simply write:
 ```java
@@ -55,5 +55,86 @@ class HobbitPlatformEnvironment {
     public SparqlBasedService preparationSparqlService() {
         return new SparqlServiceThatGetsStartedViaSendingAMessageOnTheCommandQueueWhichStartsADocker(...);
     }
+}
+```
+
+Obviously, if our TaskGenerator explicitly declared a dependency on `SparqlServiceThatGets...`, we wouldn't have gained much. So the choice of proper abstraction is key as well.
+
+## Services
+All Hobbit components act as services. Hence, a generic service abstraction is a quite fundamental thing to have. Fortunately, probably one of the most essential Java libraries, Google's Guava, features
+[Guava Services](https://github.com/google/guava/wiki/ServiceExplained)!
+Guava even features the `ServiceManager` which provides a convenient way to synchronize the start up and shutdown of multiple services. It can even list services by state, i.e. which may be used to inspect which services we are waiting for.
+
+
+Combining Guava's `Service` and `ServiceManager` with a standard Java8 `Supplier` already enables us to implement parts of a BenchmarkController in a purely abstract way.
+The service factories can take care of incrementing task generator ids.
+
+```java
+class MyBenchmarkController {
+    @Resource(name="dataGeneratorServiceFactory")
+    protected Supplier<Service> dataGeneratorServiceFactory;
+
+    @Resource(name="taskGeneratorServiceFactory")
+    protected Supplier<Service> taskGeneratorServiceFactory;
+
+    @Resource(name="systemAdapterServiceFactory")
+    protected Supplier<Service> systemAdapterServiceFactory;
+
+    public void init() {
+        // Obtain concrete instances so we can easily inspect them in the debugger debugger
+        dataGeneratorService = dataGeneratorServiceFactory.get();
+        taskGeneratorService = taskGeneratorServiceFactory.get();
+        systemAdapterService = systemAdapterServiceFactory.get();
+
+        serviceManager = new ServiceManager(Arrays.asList(
+                dataGeneratorService,
+                taskGeneratorService,
+                systemAdapterService
+        ));
+
+        // A s
+        ServiceManagerUtils.startAsyncAndAwaitHealthyAndStopOnFailure(
+                serviceManager,
+                60, TimeUnit.SECONDS,
+                60, TimeUnit.SECONDS);
+    }
+}
+```
+
+## Process synchronization using CompletableFutures (aka Promises)
+At present, Hobbit uses Semaphores to synchronize e.g. the waiting for ready signals of components.
+Here is an alternative way:
+
+```java
+class MyBenchmarkController {
+    public void init() {
+        ...
+        CompletableFuture<ByteBuffer> dataGenerationFuture = ByteChannelUtils.sendMessageAndAwaitResponse(
+                commandChannel,
+                ByteBuffer.wrap(new byte[]{Commands.DATA_GENERATOR_START_SIGNAL}),
+                Collections.singleton(commandPublisher),
+                firstByteEquals(Commands.DATA_GENERATION_FINISHED));
+
+        CompletableFuture<ByteBuffer> taskGenerationFuture = ByteChannelUtils.sendMessageAndAwaitResponse(
+                commandChannel,
+                ByteBuffer.wrap(new byte[]{Commands.TASK_GENERATOR_START_SIGNAL}),
+                Collections.singleton(commandPublisher),
+                firstByteEquals(Commands.TASK_GENERATION_FINISHED));
+
+        // Wait for all components to send their ready signals
+        CompletableFuture<?> preparationPhaseCompletion = CompletableFuture.allOf(
+                dataGenerationFuture,
+                taskGenerationFuture,
+                systemUnderTestReadyFuture);
+
+        try {
+            preparationPhaseCompletion.get(60, TimeUnit.SECONDS);
+        } catch(Exception e) {
+            throw new RuntimeException("Preparation phase did not complete in time", e);
+        }
+
+        ...
+    }
+...
 }
 ```
