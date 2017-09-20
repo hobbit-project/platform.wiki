@@ -1,5 +1,9 @@
 **This page is work in progress. At present, this document should be viewed as ideas and no official code yet exists**
 
+**The goals of this document are**
+* raise awareness of current issues and point out approaches how they can be addressed.
+* eventually concrete guidelines/best practices on how to design reusable benchmarking components should be distilled. This includes providing pointers to concrete classes that solve common problems. E.g. How can I run a benchmark against one of the open source systems on my local machine; what service wrappers do already exist.
+
 ## A brief introduction to why dependency injection + abstraction is key!
 Consider having created a task generator, that during its task preparation phase requires a SPARQL endpoint.
 You may be tempted to simply write:
