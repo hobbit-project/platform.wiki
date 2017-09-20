@@ -29,7 +29,7 @@ class MyTaskGenerator {
 ```
 
 You see - now the TaskGenerator only **declares** that it want's some `SparqlBasedService` and that's it.
-All logic in the TaskGenerator built on this service will just run as usual, as long as sparqlService is a valid Java object.
+All logic in the TaskGenerator built on this service will just run as usual, as long as sparqlService references a valid Java object.
 
 ### Configuration
 But how can we now get a concrete sparqlService object into our TaskGenerator? The answer: Configuration classes. These are simply classes with methods annotated with @Bean. Beans are Java object subject to injection into components.
