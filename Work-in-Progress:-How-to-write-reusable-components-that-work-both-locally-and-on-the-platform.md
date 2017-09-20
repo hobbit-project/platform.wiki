@@ -13,7 +13,7 @@ class MyTaskGenerator {
 ```
 If you think: That was too easy - well, here is the next task: Adapt above code so that for testing purposes, you can use an in-memory triple store. If you now think: I can just create a new class, then read on how to do this properly. They magic phrase is **dependency injection**.  The following examples are based on the popular Java Spring framework.
 ```java
-// The spring annotation to mark components is ... @Component!
+// The spring annotation lets us mark our platform components as components using ... @Component! This is not by chance.
 // The annotation just tells dependency injection frameworks that a class is subject to dependency injection
 @Component
 class MyTaskGenerator {
