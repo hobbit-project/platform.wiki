@@ -103,7 +103,7 @@ class MyBenchmarkController {
 
 ## Process synchronization using CompletableFutures (aka Promises)
 At present, Hobbit uses Semaphores to synchronize e.g. the waiting for ready signals of components.
-Here is an alternative way:
+Here is an alternative way - cleaner and easier. Again, this way, in case of reaching a timeout, we can easily inspect the culprit future(s) that did not resolve.
 
 ```java
 class MyBenchmarkController {
