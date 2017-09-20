@@ -149,3 +149,12 @@ In the simplest case, the communication channels that are currently in use by ho
 This means, that components do not have to declare dependencies on RabbitMQ classes and no RabbitMQ server is necessary.
 Should RabbitMQ be necessity, then a component can still declare a dependency on it. How to design the local and platform configurations is still a matter of discussion.
 
+
+## Bootstrapping components written in the new style in the platform environment
+
+* Let's assume the task is to wire up a `MyNewStyleBenchmarkController` class with the existing framework.
+* Essentially my approach is to create `delegating` subclasses of all Abstract*Component classe, e.g. DelegatingBenchmarkController.
+* This component is launched with the ComponentStarter as usual.
+* The init() method of the DelegatingBenchmarkController then sets up a dependency injection environment - i.e. creates beans that wrap the RabbitMQ channels
+* Afterwards, the init() method reads out the class name of 'MyNewStyleBenchmarkController' from the system environment (maybe there is a better way)
+* Finally, the init() method instantiates the class and performs dependency injection (i.e. based on its environment)
