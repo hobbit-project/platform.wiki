@@ -138,3 +138,10 @@ class MyBenchmarkController {
 ...
 }
 ```
+
+## RabbitMQ / AMQP and Java7 Nio ByteChannels
+Up to now, the component implementations that I have seen did not take advantage of RabbitMQ, but rather of the abstractions provided by Hobbit's Abstract*Controller classes.
+In the simplest case, the communication channels that are currently in use by hobbit can be emulated by a java.nio.WritableByteChannel implementation to which listeners can subscribe.
+This means, that components do not have to declare dependencies on RabbitMQ classes and no RabbitMQ server is necessary.
+Should RabbitMQ be necessity, then a component can still declare a dependency on it. How to design the local and platform configurations is still a matter of discussion.
+
