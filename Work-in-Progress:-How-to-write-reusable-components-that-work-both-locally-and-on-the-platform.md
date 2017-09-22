@@ -161,10 +161,11 @@ Should RabbitMQ be necessity, then a component can still declare a dependency on
 
 
 ### Streamlining of protocols
+This section discusses possible protocls to recommend for communication between components.
 Note: I use a new Term Task Executor here ; if we see the System Adapter
 as the component that interfaces with the platform, then the TaskExecutor is part of the System Adapter besides the system.
 
 | Source Component | Target Component | Purpose                | Protocol           | Justification  |
-|------------------|------------------|------------------------|-------------------------------------|
-| Task Generator   | Task Executor    | Request task execution |RDF URI Resources   | Combines TaskID with arbitrary metadata; 2 main attributes should be task category and workload id in order to enable automatic generation of performance charts |
+| ---------------- | ---------------- | ---------------------- | ------------------ | -------------- |
+| Task Generator   | Task Executor    | Request task execution | RDF URI Resources  | Combines TaskID with arbitrary metadata; 2 main attributes should be task category and workload id in order to enable automatic generation of performance charts |
 
