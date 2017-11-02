@@ -21,7 +21,7 @@ Depending on the file system on which the platform is being deployed has Docker 
 
 #### Keycloak JDBC error
 
-Keycloak prints a JDBC error because it can not connect to its database. Please have a look at #26.
+Keycloak prints a JDBC error because it can not connect to its database. Please have a look at [#140](https://github.com/hobbit-project/platform/issues/140#issuecomment-341407382).
 
 #### Connection to RabbitMQ failing
 
