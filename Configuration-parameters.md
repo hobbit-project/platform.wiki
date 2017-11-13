@@ -30,6 +30,7 @@ The `docker-compose.yml` file is used to start the platform. It contains the def
 | Component | Volume | Meaning |
 |--|--|--|
 | platform-controller | `/var/run/docker.sock` | Should be mounted to the socket of the Docker daemon if `DOCKER_HOST` is set to `unix:///var/run/docker.sock`. |
+| platform-controller | `/usr/src/app/config` | (Optional) A directory containing the [`config.yml`](https://github.com/hobbit-project/platform/wiki/Configuration-parameters#controller-config) file.
 | keycloak | `/opt/jboss/keycloak/standalone/data/db` | Should be mounted to the directory containing the database of Keycloak. |
 | virtuoso | `/opt/virtuoso-opensource/var/lib/virtuoso/db` | Should be mounted to the directory containing the database of Virtuoso. |
 
@@ -47,6 +48,18 @@ The [`storage-init.sh`](https://github.com/hobbit-project/platform/blob/master/c
 ```
 Please note that the script can be executed only once with a newly created Virtuoso database because the last command changes the password of the `dba` user which is used to execute all the commands in the script.
 
+### Controller config
+The controller can be configured in more detail using the `config.yaml` file that can be mounted to the platform controller container as described in the [Volumes section](https://github.com/hobbit-project/platform/wiki/Configuration-parameters#volumes).
+
+#### Benchmark-specific timeouts
+For single benchmarks, the timouts can be configured in the following way
+```yaml
+timeouts:
+  'http://example.org/ExampleBenchmark': # benchmark URL
+    benchmark: 2400000 # in ms
+    challenge: 2400000 # in ms
+```
+For every benchmark, there can be two timeouts. One for the benchmark when it is executed in the "normal" way and a second timeout for the benchmark when it is used for a challenge.
 
 ### Frontend
 The frontend is split in two different components: an angular frontend and a Java backend. The Java backend is configured using environment variables. Yet, as angular can not be configured via environment variables, a manual configuration may be necessary. _For any user that just wants to use the default configuration no config changes are necessary!_
