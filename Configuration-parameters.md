@@ -46,3 +46,9 @@ The [`storage-init.sh`](https://github.com/hobbit-project/platform/blob/master/c
 /opt/virtuoso-opensource/bin/isql 1111 dba dba exec="user_set_password ('dba', 'Password');"
 ```
 Please note that the script can be executed only once with a newly created Virtuoso database because the last command changes the password of the `dba` user which is used to execute all the commands in the script.
+
+
+### Frontend
+The frontend is split in two different components: an angular frontend and a Java backend. The Java backend is configured using environment variables. Yet, as angular can not be configured via environment variables, a manual configuration may be necessary. _For any user that just wants to use the default configuration no config changes are necessary!_
+
+The frontend is configured [here](https://github.com/hobbit-project/platform/blob/master/hobbit-gui/gui-client/src/environments/environment.prod.ts). The only important configuration is `backendUrl`. This options specifies where the Java backend is deployed. If the frontend is bundled with the backend, an empty string has to be provided. Yet, if the backend is deployed somewhere else, specify the according url here, e.g. `localhost:8080`. 
