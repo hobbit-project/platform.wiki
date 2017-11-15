@@ -21,7 +21,11 @@ Depending on the file system on which the platform is being deployed has Docker 
 
 #### Keycloak JDBC error
 
-Keycloak prints a JDBC error because it can not connect to its database. Please have a look at [#140](https://github.com/hobbit-project/platform/issues/140#issuecomment-341407382).
+Keycloak prints a JDBC error because it can not connect to its database. A typical sign of this problem is the line
+```
+Caused by: org.h2.jdbc.JdbcSQLException: Feature not supported: "autoServerMode && (readOnly || fileLockMethod == NO || fileLockMethod == SERIALIZED || inMemory)"
+```
+Please have a look at [#140](https://github.com/hobbit-project/platform/issues/140#issuecomment-341407382). Please note that it seems like the problem can occur after Keycloak was working in the past but crashed during its last execution.
 
 #### Connection to RabbitMQ failing
 
