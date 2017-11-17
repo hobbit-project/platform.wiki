@@ -25,7 +25,7 @@ Keycloak prints a JDBC error because it can not connect to its database. A typic
 ```
 Caused by: org.h2.jdbc.JdbcSQLException: Feature not supported: "autoServerMode && (readOnly || fileLockMethod == NO || fileLockMethod == SERIALIZED || inMemory)"
 ```
-Please have a look at [#140](https://github.com/hobbit-project/platform/issues/140#issuecomment-341407382). Please note that it seems like the problem can occur after Keycloak was working in the past but crashed during its last execution.
+Please have a look at [#140](https://github.com/hobbit-project/platform/issues/140#issuecomment-341407382).
 
 #### Connection to RabbitMQ failing
 
