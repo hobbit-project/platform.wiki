@@ -8,6 +8,8 @@ During the creation of docker containers, environment variables can be defined. 
 * `HOBBIT_CONTAINER_NAME` the name of the container.
 Additionally, other environment variables can be added by the component that requested the container creation.
 
+**Note** that variables with a hyphen in their name, e.g., `may-own-variable`, seem to cause problems in Dockers HTTP API. The container will be created but the variable will not be correctly set.
+
 ## Creating containers
 
 The platform controller offers the creation of containers. Using this API, a component can request the creation of additional components, e.g., a benchmark controller can request the creation of benchmark related components or a benchmarked system can request the creation of additional containers needed by the system.
