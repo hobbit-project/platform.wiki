@@ -49,3 +49,6 @@ Mounting and sharing volumes is not supported at the moment. Shared data has to 
 
 #### How can I configure the ports that are forwarded?
 Port forwarding is neither necessary nor helpful inside the platform. All created containers will be located in the same virtual network. They can see all ports of each other and can connect with using the container name as host name.
+
+#### I have set an environmental variable but my created container does not receive it.
+Please make sure that you have no hyphen in the name of your variable as explained in the [General hints on components](https://github.com/hobbit-project/platform/wiki/General-hints-on-components#environment-variables).
