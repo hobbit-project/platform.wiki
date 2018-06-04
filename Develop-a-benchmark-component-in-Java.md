@@ -1,4 +1,4 @@
-This article shows how to use the provided abstract classes to implement the different benchmark components using the interfaces and classes from the [core library](https://github.com/hobbit-project/core) of the HOBBIT platform. If you haven't took a look at the [general development of a component in java](Develop-a-component-in-Java) you should do this before reading this article.
+This article shows how to use the provided abstract classes to implement the different benchmark components using the interfaces and classes from the [core library](https://github.com/hobbit-project/core) of the HOBBIT platform. The role of the different components is described in the [overview article](https://github.com/hobbit-project/platform/wiki/Overview) If you haven't took a look at the [general development of a component in java](Develop-a-component-in-Java) you should do this before reading this article.
 
 * [Data Generator](Develop-a-benchmark-component-in-Java#data-generator)
 * [Task Generator](Develop-a-benchmark-component-in-Java#task-generator)
@@ -8,7 +8,7 @@ This article shows how to use the provided abstract classes to implement the dif
     * [Sequential tasks](Develop-a-benchmark-component-in-Java#sequential-tasks)
 
 ## Data Generator
-The data generator is the component that creates the dataset the benchmark is using. It is described [here](data-generator-component).
+The data generator is the component that creates the dataset the benchmark is using.
 
 ```java
 public class ExampleDataGenrator extends AbstractDataGenerator {
@@ -54,7 +54,7 @@ public class ExampleDataGenrator extends AbstractDataGenerator {
 ```
 
 ## Task Generator
-The task generator is the component that creates tasks based on the incoming data. It is described [here](task-generator-component).
+The task generator is the component that creates tasks based on the incoming data.
 
 ```java
 public class ExampleTaskGenrator extends AbstractTaskGenerator {
@@ -157,7 +157,7 @@ The following information do not have to be added to the result RDF model since 
 * The RDF model of the involved system instance and its system (if a meta system is defined)
 
 ## Benchmark Controller
-The benchmark controller is used to create and orchestrate all other components needed to execute the benchmark. It is described [here](benchmark-component).
+The benchmark controller is used to create and orchestrate all other components needed to execute the benchmark.
 
 Note that for the creation of benchmark components it is recommended to use the methods that are offered for the different types of components instead of using the more general `createContainer` method. This is caused by internal states of the `AbstractBenchmarkController` class that for example tracks the number of data generators that it has created.
 
